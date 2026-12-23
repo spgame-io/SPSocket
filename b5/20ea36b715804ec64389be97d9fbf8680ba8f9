@@ -1,0 +1,19 @@
+tests/codec_tests.cpp
+  s_a8d97b2e6ca223::t_fc952ac49ce19d 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b520ea36b715804ec64389be97d9fbf8680ba8f9",
+  "prompts": {},
+  "sessions": {
+    "s_a8d97b2e6ca223": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5cf07ed7ffeYLGAGSOWT0YR9l",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
