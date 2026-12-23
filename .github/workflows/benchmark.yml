@@ -1,0 +1,39 @@
+name: Benchmarks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  socket-benchmarks:
+    name: Socket and codec benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++
+
+      - name: Configure
+        run: >-
+          cmake -S . -B build-bench -G Ninja -DCMAKE_BUILD_TYPE=Release
+          -DSPSOCKET_BUILD_TESTS=OFF -DSPSOCKET_BUILD_BENCHMARKS=ON
+
+      - name: Build
+        run: cmake --build build-bench --parallel
+
+      - name: Run
+        run: ./build-bench/SPSocket_benchmarks | tee benchmark-results.txt
+
+      - name: Upload results
+        uses: actions/upload-artifact@v7
+        with:
+          name: socket-benchmarks
+          path: benchmark-results.txt
+          retention-days: 30
