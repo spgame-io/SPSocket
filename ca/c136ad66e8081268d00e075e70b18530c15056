@@ -1,0 +1,85 @@
+include/SPSocket/ClientTcpConnection.hpp
+  s_a8d97b2e6ca223::t_e7db5fd8ab7632 1-64
+benchmarks/socket_bench.cpp
+  s_a8d97b2e6ca223::t_6513534a68c196 40
+  s_a8d97b2e6ca223::t_ad8b749adddf76 1-39,41-191
+.github/dependabot.yml
+  s_a8d97b2e6ca223::t_2f504aa085f2f8 1-6
+src/codec.cpp
+  s_a8d97b2e6ca223::t_d396715e4e0968 7
+  s_a8d97b2e6ca223::t_2c4e717334a25e 1-2,4-6,8-27,35-103,121-135
+  s_a8d97b2e6ca223::t_3859fe00e2f97b 28-34
+  s_a8d97b2e6ca223::t_c61b34ac2941ec 104-120
+  s_a8d97b2e6ca223::t_0024fdccb8150d 3
+src/header.cpp
+  s_a8d97b2e6ca223::t_b663442b1215fd 1-47
+include/SPSocket/ServerConnection.hpp
+  s_a8d97b2e6ca223::t_a34ccd5ad4f5bd 3
+  s_a8d97b2e6ca223::t_5234f04d7117c3 1-2,4-63
+src/md5.cpp
+  s_a8d97b2e6ca223::t_7534d34c1055d7 2-113
+  s_a8d97b2e6ca223::t_601b07492a7fb9 1
+tests/codec_tests.cpp
+  s_a8d97b2e6ca223::t_a453e8f2fe96a4 1-126,128-131
+  s_a8d97b2e6ca223::t_f86a406de45b12 127
+src/posix_socket.cpp
+  s_a8d97b2e6ca223::t_aaca6b534e3788 1-107
+docs/api-coverage.md
+  s_a8d97b2e6ca223::t_b907e4e75c705a 1-24
+.github/workflows/codeql.yml
+  s_a8d97b2e6ca223::t_b5a80c267bb2fd 1-46
+CMakeLists.txt
+  s_a8d97b2e6ca223::t_bf3737102203e3 33-38,43-53
+  s_a8d97b2e6ca223::t_1ab462c998428f 1-32,39-41,54-59
+  s_a8d97b2e6ca223::t_503c51bdef6d12 42
+.github/workflows/benchmark.yml
+  s_a8d97b2e6ca223::t_6afc75f1db665a 1-39
+docs/evidence.md
+  s_a8d97b2e6ca223::t_a0b6d4f7812db4 1-28
+.github/workflows/security.yml
+  s_a8d97b2e6ca223::t_3a124db005e952 1-35
+.github/workflows/ci.yml
+  s_a8d97b2e6ca223::t_aaec662790cd74 1-90
+src/client_connection.cpp
+  s_a8d97b2e6ca223::t_92c0273a198214 1-92,94-156
+  s_a8d97b2e6ca223::t_1774fcb92188e9 93
+include/SPSocket/Header.hpp
+  s_a8d97b2e6ca223::t_b0a5dcba67bc67 14
+  s_a8d97b2e6ca223::t_21b9b23ecb0273 1-13,15-37
+src/win32_socket.cpp
+  s_a8d97b2e6ca223::t_f8d4b16794831a 1-117
+docs/client-dll-audit.md
+  s_a8d97b2e6ca223::t_e9b5a0030b3ff5 1-144
+.gitignore
+  s_a8d97b2e6ca223::t_f2894d499ce95b 2-10
+  s_a8d97b2e6ca223::t_2c7fe069b91cb4 1
+include/SPSocket/TcpSocket.hpp
+  s_a8d97b2e6ca223::t_b3e99f2fa7859c 1-38
+include/SPSocket/Codec.hpp
+  s_a8d97b2e6ca223::t_e8993127af4d3c 34-35,37-40
+  s_a8d97b2e6ca223::t_97620d38b4f05f 1-33,36,41-47
+src/server_connection.cpp
+  s_a8d97b2e6ca223::t_a2051edb847111 1-128
+README.md
+  s_a8d97b2e6ca223::t_745d3e6f8d8c0f 32-33,37-49
+  s_a8d97b2e6ca223::t_d6eab9dadd0881 1-28,30
+  s_a8d97b2e6ca223::t_f086dbd8c17051 29,31,34-36
+src/md5.hpp
+  s_a8d97b2e6ca223::t_9156446150d766 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cac136ad66e8081268d00e075e70b18530c15056",
+  "prompts": {},
+  "sessions": {
+    "s_a8d97b2e6ca223": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5cf07ed7ffeYLGAGSOWT0YR9l",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
