@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_a8d97b2e6ca223::t_c3c3d7861e1527 45-48,55,57,60,64,67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c22d1fbeee9a5ccae95cfd9f985df337ea90d348",
+  "prompts": {},
+  "sessions": {
+    "s_a8d97b2e6ca223": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5cf07ed7ffeYLGAGSOWT0YR9l",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
