@@ -1,0 +1,27 @@
+.github/workflows/security.yml
+  s_a8d97b2e6ca223::t_81090c388f5147 17
+README.md
+  s_a8d97b2e6ca223::t_8a421741c92148 41
+.github/workflows/codeql.yml
+  s_a8d97b2e6ca223::t_fa4a27a0f417ab 23
+.github/workflows/ci.yml
+  s_a8d97b2e6ca223::t_ce5994c7d3ea45 28,73
+.github/workflows/benchmark.yml
+  s_a8d97b2e6ca223::t_a650f774c5413a 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f2be7734777aa50594a805c07ad9d7256ce0071a",
+  "prompts": {},
+  "sessions": {
+    "s_a8d97b2e6ca223": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5cf07ed7ffeYLGAGSOWT0YR9l",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
