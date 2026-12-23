@@ -38,7 +38,7 @@ output here.
 ## CI, Security, and Benchmarks
 
 GitHub Actions runs cross-platform build/tests (`ci.yml`), ASan/UBSan
-(`ci.yml`), CodeQL (`codeql.yml`), secret and dependency scans (`security.yml`),
+(`ci.yml`), CodeQL (`codeql.yml`), secret scanning (`security.yml`),
 and socket/codec benchmarks (`benchmark.yml`). Local benchmark build:
 
 ```sh
