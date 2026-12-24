@@ -60,8 +60,9 @@ public:
     [[nodiscard]] SocketConnect poll_connect() noexcept;
     void close() noexcept;
 
-    /// Attempts one I/O operation. Use nonempty spans with lengths that fit in
-    /// `int` for portability. A successful operation can transfer only a prefix.
+    /// Attempts one I/O operation on at most `INT_MAX` bytes of the span, and
+    /// may transfer a shorter prefix. Use nonempty spans to distinguish EOF
+    /// on read from a zero-length request.
     [[nodiscard]] SocketIoResult read(std::span<std::uint8_t> out) noexcept;
     [[nodiscard]] SocketIoResult write(std::span<const std::uint8_t> data) noexcept;
 

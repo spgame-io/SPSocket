@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(SPSocket VERSION 0.1.0 LANGUAGES CXX)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/version.txt" SPSOCKET_VERSION)
+string(STRIP "${SPSOCKET_VERSION}" SPSOCKET_VERSION)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS version.txt)
+project(SPSocket VERSION "${SPSOCKET_VERSION}" LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,7 +22,7 @@ add_library(SPSocket STATIC
     src/udp_socket.cpp
 )
 add_library(SPSocket::SPSocket ALIAS SPSocket)
-target_include_directories(SPSocket PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(SPSocket PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>")
 target_compile_features(SPSocket PUBLIC cxx_std_20)
 
 if(WIN32)
@@ -42,14 +45,31 @@ if(SPSOCKET_BUILD_BENCHMARKS)
 endif()
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(GNUInstallDirs)
+    include(CMakePackageConfigHelpers)
+    set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/SPSocket")
+    target_include_directories(SPSocket PUBLIC "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
+    install(TARGETS SPSocket EXPORT SPSocketTargets ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+    install(DIRECTORY include/SPSocket DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+    install(EXPORT SPSocketTargets NAMESPACE SPSocket:: DESTINATION "${package_dir}")
+    configure_package_config_file(cmake/SPSocketConfig.cmake.in SPSocketConfig.cmake
+        INSTALL_DESTINATION "${package_dir}" NO_SET_AND_CHECK_MACRO)
+    write_basic_package_version_file(SPSocketConfigVersion.cmake COMPATIBILITY ExactVersion)
+    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/SPSocketConfig.cmake"
+                  "${CMAKE_CURRENT_BINARY_DIR}/SPSocketConfigVersion.cmake"
+        DESTINATION "${package_dir}")
+
     option(SPSOCKET_BUILD_TESTS "Build SPSocket tests" ON)
     if(SPSOCKET_BUILD_TESTS)
         enable_testing()
         find_package(GTest CONFIG QUIET)
-        if(NOT GTest_FOUND AND NOT TARGET GTest::gtest_main)
+        if(NOT TARGET GTest::gtest_main)
             include(FetchContent)
             set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
             set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+            if(MSVC)
+                set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+            endif()
             FetchContent_Declare(googletest
                 GIT_REPOSITORY https://github.com/google/googletest.git
                 GIT_TAG v1.14.0
