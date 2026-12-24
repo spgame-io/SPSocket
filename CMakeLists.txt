@@ -10,8 +10,13 @@ add_library(SPSocket STATIC
     src/header.cpp
     src/md5.cpp
     src/codec.cpp
+    src/buffers.cpp
+    src/connection_context.cpp
+    src/socket_error.cpp
     src/server_connection.cpp
     src/client_connection.cpp
+    src/tcp_server.cpp
+    src/udp_socket.cpp
 )
 add_library(SPSocket::SPSocket ALIAS SPSocket)
 target_include_directories(SPSocket PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
@@ -51,7 +56,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
                 GIT_SHALLOW TRUE)
             FetchContent_MakeAvailable(googletest)
         endif()
-        add_executable(SPSocket_tests tests/codec_tests.cpp)
+        add_executable(SPSocket_tests tests/codec_tests.cpp tests/transport_tests.cpp)
         target_link_libraries(SPSocket_tests PRIVATE SPSocket GTest::gtest_main)
         include(GoogleTest)
         gtest_discover_tests(SPSocket_tests)
