@@ -33,6 +33,7 @@ std::array<std::uint8_t, 20> plain_header(std::int32_t size, std::int32_t type, 
 }  // namespace
 
 TEST(SpSocketCodec, HeaderLayoutAndReferenceChecksum) {
+    // Pin the header layout and a known result independently of a round trip.
     static_assert(sizeof(MessageHeader) == 20);
     static_assert(offsetof(MessageHeader, checksum) == 12);
     static_assert(offsetof(MessageHeader, state) == 16);
@@ -45,6 +46,7 @@ TEST(SpSocketCodec, HeaderLayoutAndReferenceChecksum) {
 }
 
 TEST(SpSocketCodec, LegacyServerVectors) {
+    // Use separate inbound and outbound fixtures because the direction matters.
     auto server = plain_header(20, 10517, -1);
     const auto expected_server = from_hex("14000000f41d6c74dc2d8c94a64f2d87040c141c");
     ASSERT_TRUE(encrypt_frame(server, Transform::Legacy));
@@ -95,6 +97,8 @@ TEST(SpSocketServerConnection, ParsesFragmentedAndCoalescedWindowsFrames) {
 
     std::vector<std::uint8_t> stream(join.begin(), join.end());
     stream.insert(stream.end(), next.begin(), next.end());
+    // Split the length prefix, then feed the first frame's tail and the next
+    // complete frame together.
     ASSERT_TRUE(connection.feed(std::span(stream).first(2)));
     EXPECT_FALSE(connection.has_frame());
     ASSERT_TRUE(connection.feed(std::span(stream).subspan(2, 15)));
@@ -117,6 +121,7 @@ TEST(SpSocketServerConnection, QueuesStatesAndDrainsPartialWrites) {
     auto wire = std::vector(connection.front_write().begin(), connection.front_write().end());
     const auto expected_state = kServerSeed;
     EXPECT_EQ(connection.queued_frames(), 1u);
+    // A partial write leaves the unwritten suffix of this frame at the front.
     connection.consume_write(10);
     EXPECT_EQ(connection.front_write().size(), 10u);
     connection.consume_write(10);

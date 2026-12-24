@@ -45,6 +45,7 @@ bool valid_header(const std::span<std::uint8_t> frame, MessageHeader& header) no
 
 bool decrypt_candidate(std::span<std::uint8_t> frame, Transform transform,
                        MessageHeader& header) noexcept {
+    // Keep the caller's frame intact until a candidate passes validation.
     std::array<std::uint8_t, kMaxFrameSize> candidate{};
     std::memcpy(candidate.data(), frame.data(), frame.size());
     const auto view = std::span(candidate.data(), frame.size());
@@ -72,6 +73,13 @@ std::optional<std::int32_t> compute_checksum(std::span<const std::uint8_t> frame
     std::int32_t words[4];
     std::memcpy(words, digest.data(), sizeof(words));
     return words[0] ^ words[1] ^ words[2] ^ words[3];
+}
+
+bool check_checksum(std::span<const std::uint8_t> frame) noexcept {
+    const auto header = decode_header(frame);
+    if (!header || header->size != static_cast<std::int32_t>(frame.size())) return false;
+    const auto checksum = compute_checksum(frame);
+    return checksum && *checksum == header->checksum;
 }
 
 bool encrypt_frame(std::span<std::uint8_t> frame, Transform transform) noexcept {

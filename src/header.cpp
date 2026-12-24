@@ -24,6 +24,7 @@ void write_le(std::span<std::uint8_t, 4> bytes, std::int32_t value) noexcept {
 }  // namespace
 
 MessageHeaderBytes encode_header(const MessageHeader& header) noexcept {
+    // Serialize each field explicitly rather than copying the struct's memory.
     MessageHeaderBytes bytes{};
     write_le(std::span{bytes}.subspan<0, 4>(), header.size);
     write_le(std::span{bytes}.subspan<4, 4>(), header.type);

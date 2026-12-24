@@ -34,6 +34,8 @@ std::vector<std::uint8_t> make_frame(std::size_t size, std::int32_t type, std::i
     return frame;
 }
 
+// Time the input copy, encoding, and decoding together. Count frame bytes once
+// per iteration, not once per pass through the codec.
 void bench_codec(std::size_t size, std::size_t iterations) {
     const auto plain = make_frame(size, 10517, 41);
     std::array<std::uint8_t, sps::kMaxFrameSize> buffer{};
@@ -52,6 +54,8 @@ void bench_codec(std::size_t size, std::size_t iterations) {
     std::cout << "codec.windows." << size << "B  " << (bytes / elapsed / 1e6) << " MB/s\n";
 }
 
+// Time feeding and draining one complete frame per iteration, without socket
+// I/O. Fixture encoding happens before the timer starts.
 void bench_server_connection(std::size_t size, std::size_t iterations) {
     const auto plain = make_frame(size, 17153, 41);
     auto wire = plain;
@@ -146,6 +150,7 @@ void bench_loopback() {
     ::close(listener);
     if (peer < 0) return;
 
+    // Transfer one chunk at a time on the same thread; connection setup is untimed.
     constexpr std::size_t kChunk = 1024;
     constexpr std::size_t kChunks = 1024;
     std::array<std::uint8_t, kChunk> chunk{};
@@ -159,6 +164,7 @@ void bench_loopback() {
     std::cout << "socket.loopback.stream  " << (static_cast<double>(kChunk) * kChunks / elapsed / 1e6)
               << " MB/s\n";
 
+    // Ping-pong measures both directions in microseconds per round trip.
     std::array<std::uint8_t, 64> ping{};
     ping.fill(0x33);
     constexpr std::size_t kPings = 10000;
