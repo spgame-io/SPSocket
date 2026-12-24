@@ -132,14 +132,20 @@ seven versioned archives pass the build, CTest, and relocated install smoke
 test checks and are attached. The sanitizer job must pass too. If packaging
 fails, the release stays a draft; rerun the failed jobs in the same run.
 
-Release Please uses the built-in `GITHUB_TOKEN`. To let it open release PRs,
-an administrator must enable **Allow GitHub Actions to create and approve pull
-requests** under **Settings → Actions → General → Workflow permissions**.
-If organization policy disables this setting, an organization administrator
-must allow it there first.
-If the release PR shows **Approve workflows to run**, approve its checks before
-merging. Release packaging runs in the same workflow and does not rely on a
-tag-triggered run.
+Release Please uses the built-in `GITHUB_TOKEN`; no GitHub App, PAT, or custom
+secret is required. Keep the default token permissions read-only. The release
+job requests the write permissions it needs, but those permissions do not
+enable PR creation on their own. A repository administrator must enable
+**Allow GitHub Actions to create and approve pull requests** under
+[Settings → Actions → General → Workflow permissions](https://github.com/spgame-io/SPSocket/settings/actions).
+If organization policy locks the setting, an organization administrator must
+allow it first.
+
+If Release Please fails because Actions is not permitted to create PRs, enable
+the setting and rerun the failed job. The action may already have pushed its
+release branch; leave that branch in place. On the generated release PR, select
+**Approve workflows to run** and wait for CI before merging. Release packaging
+runs in the same workflow and does not rely on a tag-triggered run.
 
 ## Benchmarks
 
