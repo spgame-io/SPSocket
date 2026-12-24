@@ -1,5 +1,6 @@
 #include "SPSocket/UdpSocket.hpp"
 #include "SPSocket/SocketError.hpp"
+#include "socket_size.hpp"
 
 #include <algorithm>
 #include <array>
@@ -24,6 +25,8 @@
 
 namespace sps {
 namespace {
+
+static_assert(kUdpReceiveCapacity <= detail::kSocketIntMax);
 
 #ifdef _WIN32
 using NativeSocket = SOCKET;
@@ -82,7 +85,7 @@ int send_native(NativeSocket sock, const std::uint8_t* data, int length,
 bool apply_options(NativeSocket sock, const TcpSocketOptions& options) noexcept {
     const auto set_int = [sock](int name, std::size_t value) {
         if (value == 0) return true;
-        const int size = static_cast<int>(std::min<std::size_t>(value, 0x7fffffff));
+        const int size = detail::socket_int_size(value);
         return ::setsockopt(sock, SOL_SOCKET, name,
                             reinterpret_cast<const char*>(&size), sizeof(size)) == 0;
     };

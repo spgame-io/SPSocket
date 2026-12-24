@@ -1,4 +1,5 @@
 #include "SPSocket/TcpSocket.hpp"
+#include "socket_size.hpp"
 
 #include <algorithm>
 #include <array>
@@ -12,6 +13,9 @@
 
 namespace sps {
 namespace {
+
+static_assert(sizeof(SOCKET) == sizeof(std::uintptr_t));
+static_assert(static_cast<std::uintptr_t>(INVALID_SOCKET) == static_cast<std::uintptr_t>(-1));
 
 bool ensure_winsock() noexcept {
     // TCP opens initialize Winsock independently of the explicit runtime helpers.
@@ -35,7 +39,7 @@ SocketIoResult io_result(int result) noexcept {
 bool apply_socket_options(SOCKET sock, const TcpSocketOptions& options) noexcept {
     const auto set_int = [sock](int name, std::size_t value) {
         if (value == 0) return true;
-        const int size = static_cast<int>(std::min<std::size_t>(value, 0x7fffffff));
+        const int size = detail::socket_int_size(value);
         return setsockopt(sock, SOL_SOCKET, name, reinterpret_cast<const char*>(&size),
                           sizeof(size)) == 0;
     };
@@ -147,13 +151,13 @@ void TcpSocket::close() noexcept {
 SocketIoResult TcpSocket::read(std::span<std::uint8_t> out) noexcept {
     if (handle_ == kInvalidHandle) return {SocketIo::Failed, 0};
     return io_result(::recv(static_cast<SOCKET>(handle_), reinterpret_cast<char*>(out.data()),
-                            static_cast<int>(out.size()), 0));
+                            detail::socket_int_size(out.size()), 0));
 }
 
 SocketIoResult TcpSocket::write(std::span<const std::uint8_t> data) noexcept {
     if (handle_ == kInvalidHandle) return {SocketIo::Failed, 0};
     return io_result(::send(static_cast<SOCKET>(handle_), reinterpret_cast<const char*>(data.data()),
-                            static_cast<int>(data.size()), 0));
+                            detail::socket_int_size(data.size()), 0));
 }
 
 TcpListener::~TcpListener() {

@@ -1,0 +1,80 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-please-main
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      sha: ${{ steps.release.outputs.sha }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v4
+        id: release
+        with:
+          target-branch: main
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - name: Require release coordinates
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          RELEASE_SHA: ${{ steps.release.outputs.sha }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          if [[ ! "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ || ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo 'Release Please did not return a full SHA and a vMAJOR.MINOR.PATCH tag' >&2
+            exit 1
+          fi
+
+  package:
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    with:
+      release_sha: ${{ needs.release-please.outputs.sha }}
+      release_tag: ${{ needs.release-please.outputs.tag }}
+
+  publish:
+    needs: [release-please, package]
+    if: needs.package.result == 'success' && needs.release-please.outputs.created == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: SPSocket-${{ needs.release-please.outputs.tag }}-*
+          merge-multiple: true
+          path: assets
+      - name: Attach all seven archives and publish the draft
+        shell: bash
+        working-directory: assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ needs.release-please.outputs.sha }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: |
+          files=("SPSocket-$TAG-"{linux-x64,linux-arm64,macos-x64,macos-arm64}.tar.gz
+                 "SPSocket-$TAG-"{windows-x86,windows-x64,windows-arm64}.zip)
+          for file in "${files[@]}"; do test -s "$file"; done
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object | select(.type == "commit") | .sha')
+          test "$tag_sha" = "$RELEASE_SHA"
+          test "$(gh release view "$TAG" --json isDraft --jq '.isDraft')" = true
+          gh release upload "$TAG" "${files[@]}" --clobber
+          gh release edit "$TAG" --draft=false --verify-tag

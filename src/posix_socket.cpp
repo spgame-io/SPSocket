@@ -1,4 +1,5 @@
 #include "SPSocket/TcpSocket.hpp"
+#include "socket_size.hpp"
 
 #include <algorithm>
 #include <array>
@@ -35,7 +36,7 @@ SocketIoResult io_result(ssize_t count) noexcept {
 bool apply_socket_options(int sock, const TcpSocketOptions& options) noexcept {
     const auto set_int = [sock](int name, std::size_t value) {
         if (value == 0) return true;
-        const int size = static_cast<int>(std::min<std::size_t>(value, 0x7fffffff));
+        const int size = detail::socket_int_size(value);
         return setsockopt(sock, SOL_SOCKET, name, &size, sizeof(size)) == 0;
     };
     if (!set_int(SO_SNDBUF, options.send_buffer_bytes)) return false;
@@ -127,18 +128,20 @@ std::uint16_t TcpSocket::peer_port() const noexcept {
 
 void TcpSocket::close() noexcept {
     if (handle_ != kInvalidHandle) {
-        ::close(std::exchange(handle_, kInvalidHandle));
+        ::close(fd(std::exchange(handle_, kInvalidHandle)));
     }
 }
 
 SocketIoResult TcpSocket::read(std::span<std::uint8_t> out) noexcept {
     if (handle_ == kInvalidHandle) return {SocketIo::Failed, 0};
-    return io_result(::recv(fd(handle_), out.data(), out.size(), 0));
+    const auto length = static_cast<std::size_t>(detail::socket_int_size(out.size()));
+    return io_result(::recv(fd(handle_), out.data(), length, 0));
 }
 
 SocketIoResult TcpSocket::write(std::span<const std::uint8_t> data) noexcept {
     if (handle_ == kInvalidHandle) return {SocketIo::Failed, 0};
-    return io_result(::send(fd(handle_), data.data(), data.size(), kSendFlags));
+    const auto length = static_cast<std::size_t>(detail::socket_int_size(data.size()));
+    return io_result(::send(fd(handle_), data.data(), length, kSendFlags));
 }
 
 TcpListener::~TcpListener() {
@@ -190,7 +193,7 @@ std::optional<TcpSocket> TcpListener::accept() noexcept {
 
 void TcpListener::close() noexcept {
     if (handle_ != kInvalidHandle) {
-        ::close(std::exchange(handle_, kInvalidHandle));
+        ::close(fd(std::exchange(handle_, kInvalidHandle)));
     }
 }
 

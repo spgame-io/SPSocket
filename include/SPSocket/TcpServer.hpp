@@ -19,7 +19,8 @@ struct TcpServerOptions {
     int backlog = 0xc8;               ///< Pending-connection backlog passed to `TcpListener`.
     std::size_t max_connections = 0;  ///< Active connection cap; zero disables it.
     std::uint32_t message_limit = 0;  ///< Per-connection messages per second; zero disables counting.
-    /// Seeds protocol state from the accepted native handle before peer I/O.
+    /// Optionally seeds the 32-bit wire state from the low 32 bits of the
+    /// accepted native handle before peer I/O. Peer IDs retain the full handle.
     bool seed_states_from_socket = false;
     TcpSocketOptions socket{};        ///< Buffer settings applied to the listener.
 };
