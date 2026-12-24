@@ -1,0 +1,22 @@
+README.md
+  s_124fce09d16854::t_821a90c3e35230 135-142,144-148
+  s_124fce09d16854::t_a8f482d9c388a9 143
+.github/workflows/release-please.yml
+  s_124fce09d16854::t_821a90c3e35230 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4398b70da6a1d91140f20550f906b1bb7f417d18",
+  "prompts": {},
+  "sessions": {
+    "s_124fce09d16854": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5a2fd246ffenv9Y6M7PiILsXR",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
