@@ -1,0 +1,178 @@
+include/SPSocket/Header.hpp
+  s_3c50ab3fe442b5::t_24ea79dd46967e 25-27
+  s_3c50ab3fe442b5::t_a15afe9f714b8b 14,21,23-24,36,38-39
+src/server_connection.cpp
+  s_1561627a9b11c5::t_3626d5db622db0 73-76
+  s_1561627a9b11c5::t_db1c8b9e6d666c 114,117-119
+  s_469ae5d615b8e3::t_85503d7cb13c1d 55-57,84,93-94,115-116,122
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 38,108
+include/SPSocket/ServerConnection.hpp
+  s_3c50ab3fe442b5::t_ae4c9f5c28fbf9 24-26,69
+  s_3c50ab3fe442b5::t_bc13ba1c232489 15-16,19,23,30,33-36,40-41,43,46-47,51,58,64-65,68
+  s_469ae5d615b8e3::t_85503d7cb13c1d 11,21,53-56,60-61,73-78,81
+  s_1561627a9b11c5::t_dda362d9e79620 59,62,66-67
+  s_469ae5d615b8e3::t_cc63670478efca 22,57
+src/codec.cpp
+  s_1561627a9b11c5::t_d54f6510db1d35 78-84
+  s_d66e4b67722ce2::t_f37e18bd7f9aa8 48
+include/SPSocket/SocketError.hpp
+  s_1561627a9b11c5::t_3a5c8f9546ef02 1-7,10-53,56,58-59,63-64,66-67,69-71
+  s_3c50ab3fe442b5::t_ae4c9f5c28fbf9 55
+  s_3c50ab3fe442b5::t_7576d428ceccdf 8-9,54,57,60-62,65,68
+include/SPSocket/UdpSocket.hpp
+  s_1561627a9b11c5::t_5e1b51b93155d1 21-22
+  s_469ae5d615b8e3::t_14eab319427150 15-16,70-71,96,112-116,119-121
+  s_3c50ab3fe442b5::t_7576d428ceccdf 17,20,24,32-33,39-40,50-52,54-55,74-76,80-81,85-88,97,99,102-103,106-109
+  s_74b0aa5055c3ca::t_b21f78a78e05f6 65-67
+  s_3c50ab3fe442b5::t_44ec8d17b43e6b 61-62
+  s_1561627a9b11c5::t_e60975c607495d 1-14,18-19,23,25-31,34-38,41-49,53,56-60,63-64,68-69,72-73,77-79,82-84,89-95,98,100-101,104-105,110-111,117-118,122-131
+src/connection_context.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 43
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 14,44-45
+  s_1561627a9b11c5::t_44258996bfc264 1-13,15-42,46-54
+README.md
+  s_3c50ab3fe442b5::t_3b8986c928cc12 14
+  s_3c50ab3fe442b5::t_ae4c9f5c28fbf9 27
+  s_469ae5d615b8e3::t_774d278a671af6 7,79-80
+  s_3c50ab3fe442b5::t_24ea79dd46967e 3-5,9,11,13,15-23,28-29,33,36-40,42-50,52,54-78,82-84,92-96
+  s_3c50ab3fe442b5::t_44ec8d17b43e6b 6
+src/socket_error.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 22
+  s_1561627a9b11c5::t_9673e064a54003 1-5,8-12,14-21,23,26-37,43-79,84,86-94,97-166
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 6-7,13,24-25,80-83,85,95-96
+  s_469ae5d615b8e3::t_14eab319427150 38-42
+tests/transport_tests.cpp
+  s_74b0aa5055c3ca::t_1579b4556e04d8 55-63,179-187,189,331,435,446
+  s_469ae5d615b8e3::t_7eee8fed3e6672 3,296-300,306-308
+  s_74b0aa5055c3ca::t_0d079e9fbe0913 42-54,153,155,157,159,198,200,347,367,426-434,436-445,447-457,470,480-484,487,490,492-495
+  s_74b0aa5055c3ca::t_b21f78a78e05f6 199,382-401
+  s_469ae5d615b8e3::t_3424492533b4c5 259-295,301-305,309-321,324-326,355-362,379-381,402-425
+  s_d66e4b67722ce2::t_4a1242726f19d9 1-2,4-41,64-152,154,156,158,160-178,188,190-197,201-258,322-323,327-330,332-346,348-354,363-366,368-378,458-469,471-479,485-486,488-489,491,496-506
+src/md5.hpp
+  s_d66e4b67722ce2::t_f37e18bd7f9aa8 10
+src/win32_socket.cpp
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 182-184
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 17,108
+  s_1561627a9b11c5::t_dae62d89c81165 35-51,58-59,75,159-181,185-222
+  s_1561627a9b11c5::t_fb41d1efeaa835 118-140
+  s_1561627a9b11c5::t_08aec02fb08d51 223
+benchmarks/socket_bench.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 37-38,57-58,153,167
+src/udp_socket.cpp
+  s_469ae5d615b8e3::t_774d278a671af6 46
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 276
+  s_469ae5d615b8e3::t_14eab319427150 2,30,33-34,36,38,58,61-62,70,72,107,128,137,139,152,156,159,170-175,178-183,195,202-205,211,213,216-219,283
+  s_1561627a9b11c5::t_396389a3534c93 106,108,113
+  s_1561627a9b11c5::t_4b766bb237ddb1 1,3-5,7-17,19-29,31-32,35,37,39-45,47-57,59-60,63-69,71,73-105,109-112,114-127,129-136,138,140-151,153-155,157-158,160-169,176-177,184-193,196-201,207-210,212,214-215,220-275,277-282,284-298
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 194,206
+  s_1561627a9b11c5::t_5e1b51b93155d1 6,18
+RECOVERY.md
+  s_469ae5d615b8e3::t_774d278a671af6 1-34
+include/SPSocket/ClientTcpConnection.hpp
+  s_3c50ab3fe442b5::t_ae4c9f5c28fbf9 38-39,77
+  s_3c50ab3fe442b5::t_bc13ba1c232489 20-21,29-31,37,41-42,44,47-50,52-54,57,66-67,69-70,76,78,80-81,83-85,87
+  s_3c50ab3fe442b5::t_3b8986c928cc12 63-64
+  s_1561627a9b11c5::t_856571e9c05f19 32-36,58-62,65,68,71-75,79,82,86,88-89,92,114
+  s_1561627a9b11c5::t_df7da6e7a41b50 7
+include/SPSocket/TcpSocket.hpp
+  s_1561627a9b11c5::t_69cdfb649be499 5,25-29,39-49,53-57,70-71,76-84,86-92,96-100,103,105-107,109,111
+  s_1561627a9b11c5::t_5e1b51b93155d1 7,73,75
+  s_3c50ab3fe442b5::t_44ec8d17b43e6b 31-32
+  s_3c50ab3fe442b5::t_bc13ba1c232489 13-14,20,23-24,30,51-52,58-59,63-64,68-69,72,74,85,93-95,101-102,104,108,110
+  s_3c50ab3fe442b5::t_24ea79dd46967e 15
+  s_1561627a9b11c5::t_848bbd81c34d1d 112
+include/SPSocket/ConnectionContext.hpp
+  s_3c50ab3fe442b5::t_a15afe9f714b8b 11-12,20-21,24-25,28,31,38,52-55,57,62
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 56,74
+  s_1561627a9b11c5::t_396389a3534c93 16-18
+  s_1561627a9b11c5::t_b6528263bc5899 1-10,13-15,19,22-23,26-27,29-30,32-37,39-51,58-61,63-73,75-81
+tests/codec_tests.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 36,49,124
+  s_3c50ab3fe442b5::t_24ea79dd46967e 100-101
+include/SPSocket/Buffers.hpp
+  s_3c50ab3fe442b5::t_a15afe9f714b8b 11-13,20,24,32,37,42,53,56-58,61-62,70,77,81-82,88,92-93,104
+  s_1561627a9b11c5::t_32f04bdbe5295d 1-10,14-19,21-23,25-31,33-36,38-41,43-52,54-55,59-60,63-69,71-76,78-80,83-87,89-91,94-103,105-116
+src/buffers.cpp
+  s_1561627a9b11c5::t_eee9733410dbce 1-36,39-76
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 37-38
+src/header.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 27
+include/SPSocket/Codec.hpp
+  s_1561627a9b11c5::t_5e1b51b93155d1 12-14
+  s_3c50ab3fe442b5::t_a15afe9f714b8b 11,15,21,26,33,38-39,42-43,46-48,51-53,56-57,60-62
+  s_1561627a9b11c5::t_7ba145d1a142bf 34-37,40-41
+src/posix_socket.cpp
+  s_1561627a9b11c5::t_ae73e6d84ecf8f 10,35-55,62-63,80,144-203
+  s_1561627a9b11c5::t_fb41d1efeaa835 109-127
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 78,97
+  s_1561627a9b11c5::t_02d6f2592341d7 204
+include/SPSocket/TcpServer.hpp
+  s_1561627a9b11c5::t_704235839528a5 1-18,23,25-26,29-35,39-41,44-49,54-55,59,62-64,69-70,75,77,80,84-88,90-97,100-107
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 50-53,98
+  s_469ae5d615b8e3::t_85503d7cb13c1d 22,67-68,89
+  s_1561627a9b11c5::t_18c2b3e4b4af87 99
+  s_3c50ab3fe442b5::t_7576d428ceccdf 19-21,24,27-28,36-38,42-43,56-58,60-61,65-66,71-74,76,78-79,81-83
+src/client_connection.cpp
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 64,107,154
+  s_1561627a9b11c5::t_ef96dc809f59dc 108-110
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 146
+  s_1561627a9b11c5::t_6503417ee6f405 7-8,28-29,31,51,55,60,77,84,86-87,90,120-125,175
+  s_1561627a9b11c5::t_9a4bbf756417b8 104-106,111
+src/tcp_server.cpp
+  s_1561627a9b11c5::t_18c2b3e4b4af87 95,126-128,130,132-133,164-166
+  s_469ae5d615b8e3::t_85503d7cb13c1d 53,65-69,119,131,139
+  s_1561627a9b11c5::t_2f94b4b43e649c 1-13,16-52,54-56,60-64,70-71,77-94,96-116,118,120-125,129,134-138,140,143-163,168-171
+  s_3c50ab3fe442b5::t_a8f07c4fe7cc37 117
+  s_74b0aa5055c3ca::t_b6c32377dc52a7 14-15,57-59,72-76,167
+  s_74b0aa5055c3ca::t_0d079e9fbe0913 141-142
+CMakeLists.txt
+  s_d66e4b67722ce2::t_4a1242726f19d9 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27b9b20887993c8b96416c12e1e9b6db9fb7c39a",
+  "prompts": {},
+  "sessions": {
+    "s_1561627a9b11c5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5af14bc5ffefqKC3egAPOzxzR",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    },
+    "s_3c50ab3fe442b5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5acbb28fffeZpnTMTwNCd4wEs",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    },
+    "s_469ae5d615b8e3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5aa2e855fferPMK60O15b8Z2m",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    },
+    "s_74b0aa5055c3ca": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5aad22ddffeYYpJCtQz1hHoXq",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    },
+    "s_d66e4b67722ce2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5ad2c2b6ffeLigvraPUi09ais",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "oscarlaw <oscarlaw2010@gmail.com>"
+    }
+  }
+}
